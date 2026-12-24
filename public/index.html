@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stockroom — 자재·비품 재고 대장</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">▦</span>
+        <div>
+          <h1>Stockroom</h1>
+          <p class="sub">자재·비품 재고 대장 · clean-room rebuild</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <label class="role">
+          <span>역할</span>
+          <select id="role" aria-label="사용자 역할">
+            <option value="viewer">viewer (조회)</option>
+            <option value="editor" selected>editor (수량 수정)</option>
+            <option value="admin">admin (단가 포함)</option>
+          </select>
+        </label>
+        <button id="audit-btn" class="ghost" type="button">감사 로그</button>
+      </div>
+    </header>
+
+    <section class="bar" aria-label="검색과 필터">
+      <div class="search">
+        <input
+          id="q"
+          type="search"
+          placeholder="품목명·SKU·위치 검색 ( / )"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="검색"
+        />
+        <span id="count" class="count" aria-live="polite"></span>
+      </div>
+      <label class="chip">
+        <input id="low" type="checkbox" />
+        <span>재고 부족만</span>
+      </label>
+      <label class="chip">
+        <span>분류</span>
+        <select id="category" aria-label="분류"></select>
+      </label>
+      <label class="chip">
+        <span>정렬</span>
+        <select id="sort" aria-label="정렬">
+          <option value="sku">SKU</option>
+          <option value="name">품목명</option>
+          <option value="qty_asc">수량 적은 순</option>
+          <option value="qty_desc">수량 많은 순</option>
+          <option value="value_desc">금액 큰 순</option>
+          <option value="updated_desc">최근 수정</option>
+        </select>
+      </label>
+      <button id="reset" class="ghost" type="button">필터 초기화</button>
+    </section>
+
+    <main class="wrap">
+      <div id="bulkbar" class="bulkbar" hidden>
+        <strong><span id="sel-count">0</span>개 선택</strong>
+        <label>
+          수량
+          <input id="bulk-qty" type="number" min="0" max="1000000" step="1" inputmode="numeric" />
+        </label>
+        <label class="grow">
+          사유
+          <input id="bulk-reason" type="text" maxlength="60" placeholder="예: 12월 정기 재고조사" />
+        </label>
+        <button id="bulk-apply" class="primary" type="button">일괄 적용</button>
+        <button id="bulk-clear" class="ghost" type="button">선택 해제</button>
+      </div>
+
+      <div class="tablebox" id="tablebox" tabindex="0">
+        <div class="thead" role="row">
+          <span class="c-check"></span>
+          <span class="c-sku">SKU</span>
+          <span class="c-name">품목</span>
+          <span class="c-cat">분류</span>
+          <span class="c-loc">위치</span>
+          <span class="c-qty num">수량</span>
+          <span class="c-cost num">단가</span>
+          <span class="c-val num">금액</span>
+          <span class="c-upd">수정</span>
+        </div>
+        <div class="viewport" id="viewport">
+          <div class="spacer" id="spacer">
+            <div class="rows" id="rows"></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">
+        단축키 — <kbd>/</kbd> 검색 · <kbd>j</kbd>/<kbd>k</kbd> 이동 · <kbd>x</kbd> 선택 · <kbd>e</kbd> 수량 입력 ·
+        <kbd>Enter</kbd> 상세 · <kbd>Ctrl/⌘+Z</kbd> 되돌리기
+      </p>
+    </main>
+
+    <aside id="drawer" class="drawer" hidden aria-label="품목 상세">
+      <button id="drawer-close" class="x" type="button" aria-label="닫기">×</button>
+      <div id="drawer-body"></div>
+    </aside>
+
+    <aside id="auditpanel" class="drawer" hidden aria-label="감사 로그">
+      <button id="audit-close" class="x" type="button" aria-label="닫기">×</button>
+      <h2>감사 로그</h2>
+      <p class="muted">해시 체인으로 이어집니다. 각 항목의 <code>prevHash</code>가 앞 항목의 <code>hash</code>와 같습니다.</p>
+      <div id="audit-body"></div>
+    </aside>
+
+    <div id="toast" class="toast" hidden role="status" aria-live="polite">
+      <span id="toast-text"></span>
+      <button id="toast-undo" class="link" type="button">되돌리기 <span id="toast-left"></span></button>
+      <button id="toast-close" class="x small" type="button" aria-label="닫기">×</button>
+    </div>
+
+    <dialog id="conflicts" class="dialog">
+      <h2>일부 항목이 저장되지 않았습니다</h2>
+      <p class="muted" id="conflict-lead"></p>
+      <div id="conflict-body"></div>
+      <div class="dialog-actions">
+        <button id="conflict-close" class="ghost" type="button">닫기</button>
+        <button id="conflict-retry" class="primary" type="button">최신 버전으로 다시 저장</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

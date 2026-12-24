@@ -1,0 +1,14 @@
+{
+  "name": "stockroom-cleanroom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Clean-room rebuild of an internal stock ledger: list, detail, bulk edit with undo. Zero dependencies.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "seed": "node scripts/seed.js",
+    "start": "node server/server.js",
+    "test": "node --test tests/",
+    "bench": "node scripts/bench.js"
+  }
+}
