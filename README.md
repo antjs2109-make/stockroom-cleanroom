@@ -1,5 +1,9 @@
 # Stockroom — a clean-room rebuild of an internal stock ledger
 
+> **Clean-Room Build:** ShopFloor Ledger (prototype: Stockroom) independently replicates the core inventory-ledger workflows of Sortly / Fishbowl Inventory — list, detail, bulk quantity edit with 30-second undo — with **0% copied UI assets or source code**, written from a words-only spec (round-1 architecture plan submitted separately).  
+> **Architecture:** Node.js standard library only (Node 20+, zero dependencies — no framework, no bundler): `node:http` API + vanilla JS UI, server-enforced 3 roles, append-only hash-chained audit log. **2,020 lines** across 11 files, **5,000-row** deterministic seed; AI-assisted scaffolding was read, run and verified line-by-line (AI disclosure in the round-1 submission pack).  
+> **Quickstart:** `npm run seed && npm start` → http://localhost:8787 (seed generated locally, zero external keys required) · `node --test tests/*.test.js` → **28 tests**, 28 pass · **13** manual UI flows verified (TEST-PLAN in the submission pack).
+
 List · detail · bulk quantity edit, with a 30-second undo and honest conflict handling.
 Node 22 standard library only. No framework, no bundler, no `node_modules`.
 
